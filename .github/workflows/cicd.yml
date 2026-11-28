@@ -49,3 +49,18 @@ jobs:
         run: ls
       - name: step 3
         run: echo "Hello, job 4"
+
+  deploy:
+    needs: [job-4]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Déclencher le déploiement Render
+        run: |
+          curl --fail --silent --show-error \
+            -X POST \
+            "${{ secrets.RENDER_DEPLOY_HOOK_URL }}"
+
+      - name: Confirmer le déploiement
+        run: echo "Le déploiement Render a été déclenché avec succès"
