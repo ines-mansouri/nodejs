@@ -11,7 +11,9 @@ app.get('/', (req, res) => {
 app.get('/health', (req, res) => {
   res.status(200).json({ status: 'ok' })
 })
-
+app.get('/espita', (req, res) => {
+  res.send("Ecole Supérieure Privée d'Ingénierie et de Technologie Appliquée")
+})
 app.listen(port, host, () => {
   console.log(`Example app listening on port ${port}`)
 })
