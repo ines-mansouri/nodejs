@@ -12,6 +12,10 @@ app.get('/health', (req, res) => {
   res.status(200).json({ status: 'ok' })
 })
 
-app.listen(port, host, () => {
-  console.log(`Example app listening on port ${port}`)
-})
+if (require.main === module) {
+  app.listen(port, host, () => {
+    console.log(`Example app listening on port ${port}`)
+  })
+}
+
+module.exports = app
