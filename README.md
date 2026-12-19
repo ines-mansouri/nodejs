@@ -73,3 +73,29 @@ COMMANDES.md
 ## Lien GitHub
 
 https://github.com/ines-mansouri/nodejs
+
+## TP06 : qualité et sécurité du code
+
+La branche `feature/quality` ajoute une analyse automatique sur chaque Pull Request vers `main`.
+Le workflow `.github/workflows/quality.yml` lance deux jobs en parallèle :
+
+- **SonarCloud** mesure les bugs, code smells et la couverture à partir de `coverage/lcov.info`.
+- **Snyk** vérifie les dépendances avec Snyk Open Source et le code source avec Snyk Code.
+
+Une analyse de qualité vérifie la maintenabilité et le comportement du code. Une analyse de sécurité recherche des vulnérabilités dans les dépendances et dans le code.
+
+Le Quality Gate s'applique au nouveau code ajouté par la Pull Request. Il évite qu'une modification dégrade la qualité du projet déjà présent dans `main`.
+
+Snyk Open Source analyse les paquets npm et leur arbre de dépendances. Snyk Code analyse les fichiers source et peut détecter, par exemple, l'utilisation dangereuse de `eval`.
+
+Le déclencheur `pull_request` est utilisé pour contrôler une modification avant sa fusion. Un déclencheur uniquement sur `push` vers `main` interviendrait après la fusion.
+
+La branche `main` doit exiger une Pull Request et les checks `sonarcloud` et `snyk` au vert avant toute fusion.
+
+## Fichiers ajoutés pour TP06
+
+- `.github/workflows/quality.yml`
+- `sonar-project.properties`
+- `test/server.test.js`
+
+Les secrets `SONAR_TOKEN` et `SNYK_TOKEN` ne sont jamais écrits dans le dépôt. Ils doivent être ajoutés dans les secrets GitHub Actions.
